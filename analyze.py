@@ -3,6 +3,7 @@ import re
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk.stem import WordNetLemmatizer
 from nltk.corpus import wordnet, stopwords
+from wordcloud import WordCloud
 from random_username.generate import generate_username
 nltk.download('stopwords')
 nltk.download('wordnet')
@@ -127,6 +128,11 @@ wordsPerSentence = getWordsPerSentence(articleSentences)
 wordsPosTagged = nltk.pos_tag(articleWords)
 articleWordsCleansed = cleansedWordList(wordsPosTagged)
 
+# Generate Word Cloud
+separator = " "
+wordCloud = WordCloud(width = 1000, height = 700, \
+    background_color="white", colormap="Set3", collocations=False).generate(separator.join(articleWordsCleansed))
+wordCloud.to_file("results/wordcloud.png")
+
 # Print the testing
-print("GOT:")
-print(articleWordsCleansed)
+print("Done!")
